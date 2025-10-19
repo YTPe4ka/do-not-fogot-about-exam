@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Магазин</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-4">
+
+    <h1 class="mb-4">Main page</h1>
+
+    <div class="mb-4">
+        <a href="{% url 'index' %}" class="btn btn-outline-primary {% if not selected_category %}active{% endif %}">Hamma Products</a>
+        {% for category in categories %}
+            <a href="?category={{ category.id }}" class="btn btn-outline-primary {% if selected_category|add:'' == category.id|stringformat:"s" %}active{% endif %}">
+                {{ category.name }}
+            </a>
+        {% endfor %}
+    </div>
+
+    <div class="row">
+        {% for product in products %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.title }}">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ product.title }}</h5>
+                        <p class="card-text">{{ product.price }}$</p>
+                        <a href="{% url 'add_to_cart' product.id %}" class="btn btn-success">korzinaga koshish</a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <a href="{% url 'cart' %}" class="btn btn-primary mt-4">korzinaga otish</a>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
