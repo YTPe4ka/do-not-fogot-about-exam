@@ -1,42 +1,93 @@
+{% load static %} {% load cart_extras %}
+
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Магазин</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body>
-<div class="container mt-4">
+  <head>
+    <meta charset="UTF-8" />
+    <title>store</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+      body {
+        background-color: #f9f9f9;
+      }
+      .navbar {
+        background-color: #343a40 !important;
+      }
+      .navbar-brand,
+      .nav-link {
+        color: #fff !important;
+      }
+      .product-card {
+        transition: 0.3s;
+      }
+      .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      }
+      .btn-disabled {
+        background-color: #dc3545 !important;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <div class="container">
+        <a class="navbar-brand" href="{% url 'index' %}">MyShop</a>
+        <div class="collapse navbar-collapse">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'index' %}">All products</a>
+            </li>
+            {% for cat in categories %}
+            <li class="nav-item">
+              <a class="nav-link" href="?category={{ cat.id }}"
+                >{{ cat.name }}</a
+              >
+            </li>
+            {% endfor %}
+          </ul>
+          <a href="{% url 'cart' %}" class="btn btn-outline-light"
+            >Savatga borish</a
+          >
+        </div>
+      </div>
+    </nav>
 
-    <h1 class="mb-4">Main page</h1>
-
-    <div class="mb-4">
-        <a href="{% url 'index' %}" class="btn btn-outline-primary {% if not selected_category %}active{% endif %}">Hamma Products</a>
-        {% for category in categories %}
-            <a href="?category={{ category.id }}" class="btn btn-outline-primary {% if selected_category|add:'' == category.id|stringformat:"s" %}active{% endif %}">
-                {{ category.name }}
-            </a>
-        {% endfor %}
-    </div>
-
-    <div class="row">
+    <div class="container mt-4">
+      <div class="row">
         {% for product in products %}
-            <div class="col-md-4 mb-4">
-                <div class="card h-100">
-                    <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.title }}">
-                    <div class="card-body">
-                        <h5 class="card-title">{{ product.title }}</h5>
-                        <p class="card-text">{{ product.price }}$</p>
-                        <a href="{% url 'add_to_cart' product.id %}" class="btn btn-success">korzinaga koshish</a>
-                    </div>
-                </div>
+        <div class="col-md-3 mb-4">
+          <div class="card product-card">
+            <img
+              src="{{ product.image.url }}"
+              class="card-img-top"
+              style="height: 200px; object-fit: cover"
+            />
+            <div class="card-body text-center">
+              <h5 class="card-title">{{ product.name }}</h5>
+              <p class="card-text">{{ product.price }} $</p>
+
+              {% if product.id|dict_key:cart %}
+              <button class="btn btn-danger btn-disabled w-100">
+                savatni ichidA
+              </button>
+              {% else %}
+              <a
+                href="{% url 'add_to_cart' product.id %}"
+                class="btn btn-success w-100"
+                >korsinkaga kirish</a
+              >
+              {% endif %}
             </div>
+          </div>
+        </div>
         {% endfor %}
+      </div>
     </div>
-
-    <a href="{% url 'cart' %}" class="btn btn-primary mt-4">korzinaga otish</a>
-
-</div>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-</body>
+  </body>
 </html>
